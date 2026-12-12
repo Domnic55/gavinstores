@@ -17,7 +17,7 @@ const products = [
         id: 2,
         name: "Smart Watch",
         category: "Electronics",
-        price: 3900,
+        price: 70,
         oldPrice: 6500,
         rating: "4.7",
         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85"

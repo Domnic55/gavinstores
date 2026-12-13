@@ -898,3 +898,30 @@ a[href*="wa.me"], a[href*="whatsapp"], [class*="whatsapp"] {
   margin-top: 28px !important;
   position: static !important;
 }
+/* CART FIX 3: quantity number + trash place */
+[class*="qty"], [class*="quantity"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 40px !important;
+  margin: 14px 0 !important;
+  border: none !important;
+}
+[class*="qty"] span, [class*="quantity"] span,
+[class*="qty"] > *:not(button), [class*="quantity"] > *:not(button) {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 40px !important;
+  height: 40px !important;
+  transform: translateY(7px) !important;
+  vertical-align: middle !important;
+}
+[class*="qty"] button, [class*="quantity"] button {
+  width: 38px !important; height: 38px !important;
+  font-size: 18px !important;
+}
+[class*="remove"], [class*="delete"], [class*="trash"] {
+  float: right !important;
+  margin: -52px 4px 0 0 !important;
+  font-size: 22px !important;
+}
+[class*="total"] { border-top: 1px solid #ddd !important; }

@@ -824,3 +824,24 @@ button {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling:touch ;
 }
+/* FIX: cart items visible on phone */
+.cart-drawer, .cart-panel, .cart-sidebar, #cartDrawer, #cartPanel {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.cart-items, #cartItems, .cart-list, #cartList, .cart-body {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 60px !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  line-height: 1.5 !important;
+}
+@media (max-width: 768px) {
+  .cart-drawer, .cart-panel, .cart-sidebar, #cartDrawer, #cartPanel {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

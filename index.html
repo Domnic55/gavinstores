@@ -322,7 +322,6 @@
         Checkout is sent to the store through WhatsApp.
     </p>    
  <style>#custName,#custPhone,#custCounty,#custTown,#custAddress,#custNotes{width:100%;min-height:48px;padding:12px;margin:5px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;font-size:16px;font-family:inherit;resize:none}#custNotes{min-height:70px}</style>   
-<h3>Delivery Information</h3>
     <h3>Delivery Information</h3>
 <textarea id="custName" rows="1" placeholder="Full name*"></textarea>
 <input id="custPhone" placeholder="Delivery Phone e.g. 0768936278 *">
@@ -344,6 +343,8 @@
 <script>
 function cartAmount(){return parseFloat(document.getElementById('cartTotal').textContent.replace(/[^0-9.]/g,''))||0}
 function updateDelivery(){
+ const c=document.getElementById('custCounty').value;
+});
  const c=document.getElementById('custCounty').value;
  const fee=!c?null:(c==='Kisumu'?0:700);
  const sub=cartAmount(),total=sub+(fee||0);

@@ -321,6 +321,49 @@
     <p class="cart-note">
         Checkout is sent to the store through WhatsApp.
     </p>
+    <h3>Delivery Information</h3>
+<input id="custName" placeholder="Full Name *">
+<input id="custPhone" placeholder="Delivery Phone e.g. 0768936278 *">
+<select id="custCounty" onchange="updateDelivery()">
+<option value="">Select County *</option>
+<option>Kisumu</option><option>Nairobi</option><option>Nakuru</option>
+<option>Mombasa</option><option>Kiambu</option><option>Uasin Gishu</option>
+<option>Kakamega</option><option>Siaya</option><option>Homa Bay</option>
+<option>Migori</option><option>Busia</option><option>Vihiga</option>
+<option>Kericho</option><option>Bomet</option><option>Nyamira</option>
+<option>Kisii</option><option>Other County</option>
+</select>
+<input id="custTown" placeholder="Town / Estate *">
+<input id="custAddress" placeholder="Exact Address / Landmark *">
+<textarea id="custNotes" placeholder="Delivery notes (optional)"></textarea>
+<p>Subtotal: KSh <span id="subTotal">0</span></p>
+<p>Delivery: <span id="deliveryFee">Select county</span></p>
+<p><b>Total to Pay: KSh <span id="grandTotal">0</span></b></p>
+<script>
+function cartAmount(){return parseFloat(document.getElementById('cartTotal').textContent.replace(/[^0-9.]/g,''))||0}
+function updateDelivery(){
+ const c=document.getElementById('custCounty').value;
+ const fee=!c?null:(c==='Kisumu'?0:700);
+ const sub=cartAmount(),total=sub+(fee||0);
+ document.getElementById('subTotal').textContent=sub;
+ document.getElementById('deliveryFee').textContent=fee===null?'Select county':(fee===0?'FREE':'KSh 700');
+ document.getElementById('grandTotal').textContent=total;
+ const a=document.getElementById('stk-amount'),p=document.getElementById('stk-phone');
+ if(a)a.value=total||'';
+ if(p)p.value=document.getElementById('custPhone').value;
+}
+document.addEventListener('DOMContentLoaded',function(){
+ document.getElementById('custPhone').addEventListener('input',updateDelivery);
+ new MutationObserver(updateDelivery).observe(document.getElementById('cartTotal'),{childList:true,characterData:true,subtree:true});
+ updateDelivery();
+});
+document.addEventListener('click',function(e){
+ if(e.target.id!=='stk-pay')return;
+ updateDelivery();
+ const ok=custName.value.trim().length>=3&&/^(07|01)\d{8}$/.test(custPhone.value.trim())&&custCounty.value&&custTown.value.trim()&&custAddress.value.trim()&&cartAmount()>0;
+ if(!ok){e.preventDefault();e.stopPropagation();alert('Fill name, valid phone, county, town and address. Add item to cart first.')}
+},true);
+</script>
     <!-- LOOP BIZ STK START -->
 <div style="max-width:480px;margin:30px auto;padding:20px;border:2px solid #00a651;border-radius:14px;font-family:Arial;background:#fff">
 <h2 style="margin:0 0 8px">Pay with M-Pesa</h2>

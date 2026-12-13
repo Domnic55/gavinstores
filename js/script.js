@@ -604,3 +604,23 @@ setTimeout(typeStores, 1800);
   }
   setInterval(sync,500); sync();
 })();
+// CART FIX 2: clean duplicate text + lock amount
+(function(){
+  const clean = "You will get PIN prompt on your phone. Name: TUMA ONLINE, Account 153831 (Gavin Stores)";
+  function sync(){
+    document.querySelectorAll('p,div,span,small').forEach(e=>{
+      if(e.children.length<=2 && e.textContent.includes('TUMA ONLINE') && e.textContent.includes('PIN prompt')){
+        if(e.textContent.trim() !== clean) e.textContent = clean;
+      }
+      if(e.children.length===0 && e.textContent.includes('Domnic Onyango')) e.textContent = clean;
+    });
+    const m = document.body.innerText.match(/Total\s*KSh\s*([\d,]+)/);
+    const total = m ? parseInt(m[1].replace(/,/g,'')) : 0;
+    const amt = [...document.querySelectorAll('input')].find(i=>i.readOnly) ||
+                [...document.querySelectorAll('input')].find(i=>i.value==='0'||i.value==='70');
+    const pay = [...document.querySelectorAll('button')].find(b=>b.textContent.includes('Pay Now'));
+    if(amt){ amt.value = total; amt.readOnly = true; amt.style.background = '#f1f1f1'; }
+    if(pay){ pay.disabled = total<=0; pay.style.opacity = total<=0 ? 0.5 : 1; }
+  }
+  setInterval(sync, 500); sync();
+})();

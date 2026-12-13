@@ -851,4 +851,50 @@ button {
 .cart-item, .cart-items > *, #cartItems > * { display: block !important; height: auto !important; margin: 0 0 18px !important; padding-bottom: 14px !important; border-bottom: 1px solid #ddd; line-height: 1.6 !important; }
 .cart-total, .cart-summary, #cartTotal { display: flex !important; justify-content: space-between !important; margin: 18px 0 !important; clear: both !important; }
 .cart-drawer button, .cart-panel button { margin-top: 14px !important; }
-.qty-controls, .quantity, .qty { display: inline-flex !important; gap: 10px; align-items: center; margin: 8px 0 !important; }
+.qty-controls, .quantity, .qty { display: inline-flex !important; gap: 10px; align-items: center; margin: 8px 0 !important; 
+                               
+}/* CART FIX 2: overlap + quantity + delete */
+[class*="cart-item"], .cart-items > *, #cartItems > * {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
+  padding: 0 0 20px !important;
+  margin: 0 0 20px !important;
+  line-height: 1.7 !important;
+}
+[class*="total"], .cart-summary {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  clear: both !important;
+  margin: 28px 0 18px !important;
+  padding-top: 14px !important;
+  position: static !important;
+}
+[class*="qty"], [class*="quantity"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 10px 0 !important;
+  vertical-align: middle !important;
+}
+[class*="qty"] *, [class*="quantity"] * {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+[class*="remove"], [class*="delete"], [class*="trash"] {
+  position: static !important;
+  display: inline-block !important;
+  margin: 10px 0 0 12px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+a[href*="wa.me"], a[href*="whatsapp"], [class*="whatsapp"] {
+  display: block !important;
+  clear: both !important;
+  margin-top: 28px !important;
+  position: static !important;
+}

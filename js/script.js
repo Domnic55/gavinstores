@@ -587,3 +587,20 @@ function typeStores() {
     setTimeout(typeStores, speed)
 }
 setTimeout(typeStores, 1800);
+// FINAL: lock amount to total + fix name
+(function(){
+  function sync(){
+    document.querySelectorAll('*').forEach(e=>{
+      if(e.children.length===0 && e.textContent.includes('Domnic Onyango'))
+        e.innerHTML='You will get PIN prompt on your phone. Name: <b>TUMA ONLINE</b>, Account <b>153831</b> (Gavin Stores)';
+    });
+    const m=document.body.innerText.match(/Total\s*KSh\s*([\d,]+)/);
+    const total=m?parseInt(m[1].replace(/,/g,'')):0;
+    const inputs=[...document.querySelectorAll('input')];
+    const amt=inputs.find(i=>i.closest('div')?.parentElement?.innerText?.includes('Amount'))||inputs.find(i=>i.value==='0');
+    const pay=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Pay Now'));
+    if(amt){amt.value=total;amt.readOnly=true;amt.style.background='#f1f1f1';}
+    if(pay){pay.disabled=total<=0;pay.style.opacity=total<=0?0.5:1;}
+  }
+  setInterval(sync,500); sync();
+})();

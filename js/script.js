@@ -327,14 +327,12 @@ function renderCart() {
 
                         <div class="quantity-controls">
 
-                            <button data-minus="${product.id}">
-                                −
+                            <button type="button" data-minus="${product.id}">
                             </button>
 
                             <span>${item.quantity}</span>
 
-                            <button data-plus="${product.id}">
-                                +
+                            <button type="button" data-plus="${product.id}">
                             </button>
 
                         </div>

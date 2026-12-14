@@ -321,52 +321,67 @@
     <p class="cart-note">
         Checkout is sent to the store through WhatsApp.
     </p>    
- <style>#custName,#custPhone,#custCounty,#custTown,#custAddress,#custNotes{width:100%;min-height:48px;padding:12px;margin:5px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;font-size:16px;font-family:inherit;resize:none}#custNotes{min-height:70px}</style>   
-    <h3>Delivery Information</h3>
-<textarea id="custName" rows="1" placeholder="Full name*"></textarea>
-<input id="custPhone" placeholder="Delivery Phone e.g. 0768936278 *">
-<select id="custCounty" onchange="updateDelivery()">
-<option value="">Select County *</option>
-<option>Kisumu</option><option>Nairobi</option><option>Nakuru</option>
-<option>Mombasa</option><option>Kiambu</option><option>Uasin Gishu</option>
-<option>Kakamega</option><option>Siaya</option><option>Homa Bay</option>
-<option>Migori</option><option>Busia</option><option>Vihiga</option>
-<option>Kericho</option><option>Bomet</option><option>Nyamira</option>
-<option>Kisii</option><option>Other County</option>
-</select>
-<textarea id="custTown" rows="1" placeholder="Town / Estate *"></textarea>
-<textarea id="custAddress" rows="1" placeholder="Exact Address / Landmark *"></textarea>
+<!-- DELIVERY FINAL -->
+<style>
+#deliveryBox{margin-top:18px}
+#deliveryBox input,#deliveryBox select,#deliveryBox textarea{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
+#deliveryBox textarea{resize:none;height:48px}
+#deliveryBox .tot{font-weight:700;margin:6px 0}
+</style>
+<div id="deliveryBox">
+<h3>Delivery Information</h3>
+<input id="custName" placeholder="Full name*">
+<input id="custPhone" placeholder="Delivery Phone e.g. 0768936278 *" inputmode="tel">
+<select id="custCounty"><option value="">Select County *</option></select>
+<textarea id="custTown" placeholder="Town / Estate *"></textarea>
+<textarea id="custAddress" placeholder="Exact Address / Landmark *"></textarea>
 <textarea id="custNotes" placeholder="Delivery notes (optional)"></textarea>
-<p>Subtotal: KSh <span id="subTotal">0</span></p>
-<p>Delivery: <span id="deliveryFee">Select county</span></p>
-<p><b>Total to Pay: KSh <span id="grandTotal">0</span></b></p>
+<div class="tot">Subtotal: <span id="dSubtotal">KSh 0</span></div>
+<div class="tot">Delivery: <span id="dFee">Select county</span></div>
+<div class="tot">Total to Pay: <span id="dGrand">KSh 0</span></div>
+</div>
 <script>
-function cartAmount(){return parseFloat(document.getElementById('cartTotal').textContent.replace(/[^0-9.]/g,''))||0}
-function updateDelivery(){
- const c=document.getElementById('custCounty').value;
-});
- const c=document.getElementById('custCounty').value;
- const fee=!c?null:(c==='Kisumu'?0:700);
- const sub=cartAmount(),total=sub+(fee||0);
- document.getElementById('subTotal').textContent=sub;
- document.getElementById('deliveryFee').textContent=fee===null?'Select county':(fee===0?'FREE':'KSh 700');
- document.getElementById('grandTotal').textContent=total;
- const a=document.getElementById('stk-amount'),p=document.getElementById('stk-phone');
- if(a)a.value=total||'';
- if(p)p.value=document.getElementById('custPhone').value;
+(function(){
+var counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
+var sel=document.getElementById('custCounty');
+counties.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+function num(t){var m=String(t||'').replace(/,/g,'').match(/\d+(\.\d+)?/g);return m?parseFloat(m[m.length-1]):0;}
+function cartSubtotal(){
+ var ids=['cartTotal','cart-total','cart_total','totalAmount','total-amount'];
+ for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&num(e.textContent)>0)return num(e.textContent);}
+ var els=document.querySelectorAll('div,span,p,h3,h4');
+ for(var j=0;j<els.length;j++){var t=els[j].textContent.trim();
+  if(/^Total\s*KSh/i.test(t)&&els[j].children.length<3)return num(t);}
+ return 0;
 }
-document.addEventListener('DOMContentLoaded',function(){
- document.getElementById('custPhone').addEventListener('input',updateDelivery);
- new MutationObserver(updateDelivery).observe(document.getElementById('cartTotal'),{childList:true,characterData:true,subtree:true});
- updateDelivery();
+function findInput(ids,ph){
+ for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)return e;}
+ var ins=document.querySelectorAll('input');
+ for(var j=0;j<ins.length;j++){if((ins[j].placeholder||'').toLowerCase().indexOf(ph)>-1)return ins[j];}
+ return null;
+}
+var lastPhone='';
+function update(){
+ var sub=cartSubtotal(),c=sel.value;
+ var fee=!c?null:(c==='Kisumu'?0:700);
+ var grand=sub+(fee||0);
+ document.getElementById('dSubtotal').textContent='KSh '+sub;
+ document.getElementById('dFee').textContent=fee===null?'Select county':(fee===0?'FREE (Kisumu)':'KSh '+fee);
+ document.getElementById('dGrand').textContent='KSh '+grand;
+ var amt=findInput(['stk-amount','stkAmount','mpesaAmount','mpesa-amount','amount'],'amount');
+ if(amt&&document.activeElement!==amt)amt.value=grand;
+ var ph=document.getElementById('custPhone').value.trim();
+ var sp=findInput(['stk-phone','stkPhone','mpesaPhone','mpesa-phone'],'07');
+ if(sp&&ph&&ph!==lastPhone){sp.value=ph;lastPhone=ph;}
+}
+['custCounty','custPhone'].forEach(function(id){
+ var e=document.getElementById(id);
+ e.addEventListener('change',update);e.addEventListener('input',update);
 });
-document.addEventListener('click',function(e){
- if(e.target.id!=='stk-pay')return;
- updateDelivery();
- const ok=custName.value.trim().length>=3&&/^(07|01)\d{8}$/.test(custPhone.value.trim())&&custCounty.value&&custTown.value.trim()&&custAddress.value.trim()&&cartAmount()>0;
- if(!ok){e.preventDefault();e.stopPropagation();alert('Fill name, valid phone, county, town and address. Add item to cart first.')}
-},true);
+update();setInterval(update,300);
+})();
 </script>
+<!-- END DELIVERY FINAL -->
     <!-- LOOP BIZ STK START -->
 <div style="max-width:480px;margin:30px auto;padding:20px;border:2px solid #00a651;border-radius:14px;font-family:Arial;background:#fff">
 <h2 style="margin:0 0 8px">Pay with M-Pesa</h2>

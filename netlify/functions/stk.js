@@ -3,7 +3,9 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: JSON.stringify({ message: "Method not allowed" }) };
   }
   try {
-    const { phone, amount } = JSON.parse(event.body || "{}");
+   const { phone, amount, customer, items } = JSON.parse(event.body || "{}");
+const orderId = "GS" + Date.now();
+console.log("NEW ORDER", JSON.stringify({ orderId, phone, amount, customer, items }));
     let p = String(phone || "").replace(/\D/g, "");
     if (p.startsWith("0")) p = "254" + p.slice(1);
     if (p.startsWith("+")) p = p.slice(1);
@@ -37,11 +39,11 @@ exports.handler = async (event) => {
         amount: amt,
         phone: p,
         callback_url: `https://${host}/.netlify/functions/tuma-callback`,
-        description: "Gavin Stores order"
+       description: "Gavin Stores " + orderId
       })
     });
     const data = await stkRes.json();
-    return { statusCode: stkRes.status, body: JSON.stringify(data) };
+    return { statusCode: stkRes.status, body: JSON.stringify({ orderId, ...data }) };
   } catch (e) {
     return { statusCode: 500, body: JSON.stringify({ message: e.message }) };
   }

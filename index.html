@@ -1,149 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gavin Stores</title>
-
     <link rel="stylesheet" href="CSS/style.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+    .gs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;padding:20px}
+    .gs-card{background:#fff;border-radius:12px;padding:12px;text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+    .gs-card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .gs-card h3{margin:10px 0 2px;color:#0a1931}.gs-cat{color:#666;font-size:13px;margin:0}
+    .gs-price{color:#0a1931;font-weight:900}.gs-price s{color:#999;font-weight:400}
+    .gs-card button{background:#ffc107;border:none;padding:10px;width:100%;border-radius:8px;font-weight:800;cursor:pointer}
+    .gs-filter{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 15px}
+    .gs-filter button{padding:8px 18px;border-radius:20px;border:1px solid #0a1931;background:#fff;cursor:pointer}
+    .gs-filter button.active{background:#0a1931;color:#fff}
+    .gs-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;justify-content:center;align-items:center;padding:15px}
+    .gs-modal-box{background:#fff;width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:15px;padding:20px;position:relative}
+    .gs-modal-box>img{width:100%;height:280px;object-fit:cover;border-radius:10px}
+    .gs-close{position:absolute;right:15px;top:10px;font-size:28px;cursor:pointer}
+    .gs-variant{display:flex;align-items:center;gap:10px;border:1px solid #ddd;padding:8px;border-radius:10px;margin-bottom:8px;cursor:pointer}
+    .gs-variant.active{border-color:#ffc107;background:#fff8e1}
+    .gs-variant img{width:55px;height:55px;object-fit:cover;border-radius:8px}
+    .gs-variant span{flex:1}
+    .gs-add{background:#0a1931;color:#fff;width:100%;padding:14px;border:none;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px}
+    </style>
 </head>
-
 <body>
-
-<!-- ========== HEADER ========== -->
-
 <header class="site-header" id="home">
-
     <div class="header-inner">
-
         <a class="brand" href="#home">
-            <span class="brand-mark">
-                <i class="fa-solid fa-crown"></i>
-                <i class="fa-solid fa-bag-shopping"></i>
-            </span>
-
-            <span class="brand-name">
-                GAVIN<br>STORES
-            </span>
+            <span class="brand-mark"><i class="fa-solid fa-crown"></i><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="brand-name">GAVIN<br>STORES</span>
         </a>
-
-        <button class="menu-toggle" id="menuToggle">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
         <nav class="main-nav" id="mainNav">
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
+            <a href="#home">Home</a><a href="#products">Products</a><a href="#services">Services</a><a href="#contact">Contact</a>
         </nav>
-
         <div class="header-actions">
-
-            <label class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input type="search"
-                id="productSearch"
-                placeholder="Search products...">
+            <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="productSearch" placeholder="Search products...">
             </label>
-
-            <button class="cart-button" id="cartButton">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span class="cart-count" id="cartCount">0</span>
-            </button>
-
+            <button class="cart-button" id="cartButton"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
         </div>
-
     </div>
 </header>
-
-
 <main>
-
-<!-- ========== PROMOTIONAL BANNER ========== -->
-
 <section class="hero-banner">
-
     <div class="hero-content">
-
         <span class="offer-label">UP TO 40% OFF</span>
-
         <p class="welcome">Welcome to</p>
-
-        <h1>GAVIN<span class="gavin-cursor">&#124;</span><spani id="storesTitle">STORES</spani></h1>
-
-        <p class="hero-tagline">
-            Your trusted online shopping
-            <span>•</span>
-            Unbeatable prices
-        </p>
-
-        <a href="#products" class="primary-button">
-            Shop Now
-        </a>
-
+        <h1>GAVIN<span class="gavin-cursor">|</span><span id="storesTitle">STORES</span></h1>
+        <p class="hero-tagline">Your trusted online shopping <span>•</span> Unbeatable prices</p>
+        <a href="#products" class="primary-button">Shop Now</a>
     </div>
-
 </section>
-
-
-<!-- ========== SHOPPING CATEGORIES ========== -->
-
 <section class="categories-section">
-
-    <div class="section-heading">
-        <h2>Shop by Category</h2>
-    </div>
-
+    <div class="section-heading"><h2>Shop by Category</h2></div>
     <div class="category-list">
-
-        <button class="category-item selected" data-category="All">
-            <span class="category-icon">
-                <i class="fa-solid fa-shirt"></i>
-            </span>
-            <span>All Products</span>
-        </button>
-
-        <button class="category-item" data-category="Fashion">
-            <span class="category-icon">
-                <i class="fa-solid fa-shirt"></i>
-            </span>
-            <span>Fashion</span>
-        </button>
-
-        <button class="category-item" data-category="Electronics">
-            <span class="category-icon">
-                <i class="fa-solid fa-laptop"></i>
-            </span>
-            <span>Electronics</span>
-        </button>
-
-        <button class="category-item" data-category="Shoes">
-            <span class="category-icon">
-                <i class="fa-solid fa-shoe-prints"></i>
-            </span>
-            <span>Shoes</span>
-        </button>
-
-        <button class="category-item" data-category="Accessories">
-            <span class="category-icon">
-                <i class="fa-solid fa-bag-shopping"></i>
-            </span>
-            <span>Accessories</span>
-        </button>
-
+        <button class="category-item selected" data-category="All"><span class="category-icon"><i class="fa-solid fa-shirt"></i></span><span>All Products</span></button>
+        <button class="category-item" data-category="Fashion"><span class="category-icon"><i class="fa-solid fa-shirt"></i></span><span>Fashion</span></button>
+        <button class="category-item" data-category="Electronics"><span class="category-icon"><i class="fa-solid fa-laptop"></i></span><span>Electronics</span></button>
+        <button class="category-item" data-category="Shoes"><span class="category-icon"><i class="fa-solid fa-shoe-prints"></i></span><span>Shoes</span></button>
+        <button class="category-item" data-category="Accessories"><span class="category-icon"><i class="fa-solid fa-bag-shopping"></i></span><span>Accessories</span></button>
     </div>
-
 </section>
-
-
 <section id="products">
   <h2 style="text-align:center">Our Products</h2>
   <div class="gs-filter">
@@ -155,8 +78,6 @@
   </div>
   <div id="productGrid" class="gs-grid"></div>
 </section>
-
-<!-- VARIETY POPUP -->
 <div id="productModal" class="gs-modal" onclick="if(event.target===this) closeModal()">
   <div class="gs-modal-box">
     <span class="gs-close" onclick="closeModal()">×</span>
@@ -168,273 +89,47 @@
     <button class="gs-add" onclick="addSelectedToCart()">Add to Cart</button>
   </div>
 </div>
-
-<!-- ========== WHY CHOOSE US ========== -->
-
 <section class="services-section" id="services">
-
     <h2>Why Choose Us</h2>
-
     <div class="service-grid">
-
-        <article class="service-item">
-
-            <span class="service-icon">
-                <i class="fa-solid fa-truck-fast"></i>
-            </span>
-
-            <div>
-                <h3>Fast Delivery</h3>
-                <p>Quick, reliable and free delivery to your door within kisumu</p>
-            </div>
-
-        </article>
-
-
-        <article class="service-item">
-
-            <span class="service-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </span>
-
-            <div>
-                <h3>M-Pesa Payment</h3>
-                <p>Secure and easy payments via M-Pesa</p>
-            </div>
-
-        </article>
-
-
-        <article class="service-item">
-
-            <span class="service-icon">
-                <i class="fa-solid fa-shield-halved"></i>
-            </span>
-
-            <div>
-                <h3>Quality Guaranteed</h3>
-                <p>Premium products, trusted quality</p>
-            </div>
-
-        </article>
-
+        <article class="service-item"><span class="service-icon"><i class="fa-solid fa-truck-fast"></i></span><div><h3>Fast Delivery</h3><p>Quick, reliable and free delivery to your door within kisumu</p></div></article>
+        <article class="service-item"><span class="service-icon"><i class="fa-solid fa-circle-check"></i></span><div><h3>M-Pesa Payment</h3><p>Secure and easy payments via M-Pesa</p></div></article>
+        <article class="service-item"><span class="service-icon"><i class="fa-solid fa-shield-halved"></i></span><div><h3>Quality Guaranteed</h3><p>Premium products, trusted quality</p></div></article>
     </div>
-
 </section>
-
 </main>
-
-
-<!-- ========== FOOTER ========== -->
-
 <footer class="site-footer" id="contact">
-
     <div class="footer-grid">
-
-        <div>
-            <a class="footer-brand" href="#home">
-                GAVIN STORES
-            </a>
-
-            <p>
-                Your trusted online shopping destination.
-                Quality products at unbeatable prices.
-            </p>
-        </div>
-
-
-        <div>
-            <h3>Quick Links</h3>
-
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#services">Our Services</a>
-        </div>
-
-
-        <div>
-            <h3>Customer Care</h3>
-
-            <a href="#contact">Contact Us</a>
-            <a href="#contact">Delivery Information</a>
-            <a href="#contact">Returns &amp; Refunds</a>
-        </div>
-
-
-        <div>
-            <h3>Contact</h3>
-
-            <p>
-                <i class="fa-solid fa-phone"></i>
-                +254 768936278
-            </p>
-
-            <p>
-                <i class="fa-solid fa-envelope"></i>
-                info@gavinstores.com
-            </p>
-
-            <div class="social-links">
-
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-
-                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
-
-            </div>
-        </div>
-
+        <div><a class="footer-brand" href="#home">GAVIN STORES</a><p>Your trusted online shopping destination. Quality products at unbeatable prices.</p></div>
+        <div><h3>Quick Links</h3><a href="#home">Home</a><a href="#products">Products</a><a href="#services">Our Services</a></div>
+        <div><h3>Customer Care</h3><a href="#contact">Contact Us</a><a href="#contact">Delivery Information</a><a href="#contact">Returns &amp; Refunds</a></div>
+        <div><h3>Contact</h3><p><i class="fa-solid fa-phone"></i> +254 768936278</p><p><i class="fa-solid fa-envelope"></i> info@gavinstores.com</p><div class="social-links"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div></div>
     </div>
-
-    <div class="footer-bottom">
-        © <span id="year"></span> Gavin Stores. All rights reserved.
-    </div>
-
+    <div class="footer-bottom">© <span id="year"></span> Gavin Stores. All rights reserved.</div>
 </footer>
-
-
-<!-- ========== SHOPPING CART ========== -->
-
 <div class="cart-overlay" id="cartOverlay" hidden></div>
-
 <aside class="cart-drawer" id="cartDrawer">
-
-    <div class="cart-heading">
-
-        <h2>Your Cart</h2>
-
-        <button id="closeCart" class="icon-button">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-    </div>
-
+    <div class="cart-heading"><h2>Your Cart</h2><button id="closeCart" class="icon-button"><i class="fa-solid fa-xmark"></i></button></div>
     <div class="cart-items" id="cartItems"></div>
-
-    <div class="cart-total-row">
-        <strong>Total</strong>
-        <strong id="cartTotal">KSh 0</strong>
-    </div>
-
-    <button class="checkout-button" id="checkoutButton">
-        Order via WhatsApp
-    </button>
-
-    <p class="cart-note">
-        Checkout is sent to the store through WhatsApp.
-    </p>    
-<!-- DELIVERY FINAL -->
-<style>
-#deliveryBox{margin-top:18px}
-#deliveryBox input,#deliveryBox select,#deliveryBox textarea{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
-#deliveryBox textarea{resize:none;height:48px}
-#deliveryBox .tot{font-weight:700;margin:6px 0}
-</style>
-<div id="deliveryBox">
-<h3>Delivery Information</h3>
-<input id="custName" placeholder="Full name*">
-<input id="custPhone" placeholder="Delivery Phone e.g. 0768936278 *" inputmode="tel">
-<select id="custCounty"><option value="">Select County *</option></select>
-<textarea id="custTown" placeholder="Town / Estate *"></textarea>
-<textarea id="custAddress" placeholder="Exact Address / Landmark *"></textarea>
-<textarea id="custNotes" placeholder="Delivery notes (optional)"></textarea>
-<div class="tot">Subtotal: <span id="dSubtotal">KSh 0</span></div>
-<div class="tot">Delivery: <span id="dFee">Select county</span></div>
-<div class="tot">Total to Pay: <span id="dGrand">KSh 0</span></div>
-</div>
-<script>
-(function(){
-var counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
-var sel=document.getElementById('custCounty');
-counties.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
-function num(t){var m=String(t||'').replace(/,/g,'').match(/\d+(\.\d+)?/g);return m?parseFloat(m[m.length-1]):0;}
-function cartSubtotal(){
- var ids=['cartTotal','cart-total','cart_total','totalAmount','total-amount'];
- for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&num(e.textContent)>0)return num(e.textContent);}
- var els=document.querySelectorAll('div,span,p,h3,h4');
- for(var j=0;j<els.length;j++){var t=els[j].textContent.trim();
-  if(/^Total\s*KSh/i.test(t)&&els[j].children.length<3)return num(t);}
- return 0;
-}
-function findInput(ids,ph){
- for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)return e;}
- var ins=document.querySelectorAll('input');
- for(var j=0;j<ins.length;j++){if((ins[j].placeholder||'').toLowerCase().indexOf(ph)>-1)return ins[j];}
- return null;
-}
-var lastPhone='';
-function update(){
- var sub=cartSubtotal(),c=sel.value;
- var fee=!c?null:(c==='Kisumu'?0:700);
- var grand=sub+(fee||0);
- document.getElementById('dSubtotal').textContent='KSh '+sub;
- document.getElementById('dFee').textContent=fee===null?'Select county':(fee===0?'FREE (Kisumu)':'KSh '+fee);
- document.getElementById('dGrand').textContent='KSh '+grand;
- var amt=findInput(['stk-amount','stkAmount','mpesaAmount','mpesa-amount','amount'],'amount');
- if(amt&&document.activeElement!==amt)amt.value=grand;
- var ph=document.getElementById('custPhone').value.trim();
- var sp=findInput(['stk-phone','stkPhone','mpesaPhone','mpesa-phone'],'07');
- if(sp&&ph&&ph!==lastPhone){sp.value=ph;lastPhone=ph;}
-}
-['custCounty','custPhone'].forEach(function(id){
- var e=document.getElementById(id);
- e.addEventListener('change',update);e.addEventListener('input',update);
-});
-update();setInterval(update,300);
-})();
-</script>
-<!-- END DELIVERY FINAL -->
-    <!-- LOOP BIZ STK START -->
-<div style="max-width:480px;margin:30px auto;padding:20px;border:2px solid #00a651;border-radius:14px;font-family:Arial;background:#fff">
-<h2 style="margin:0 0 8px">Pay with M-Pesa</h2>
-<p>You will get PIN prompt on your phone. Name: <b>Domnic Onyango Odongo / Loop Biz</b></p>
-<label>Amount (KSh)</label>
-<input id="stk-amount" type="number" min="1" placeholder="e.g. 1500" style="width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
-<label>M-Pesa phone</label>
-<input id="stk-phone" type="tel" placeholder="07XXXXXXXX" style="width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
-<button id="stk-pay" style="width:100%;padding:14px;background:#00a651;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold">Pay Now - Send Prompt</button>
-<p id="stk-msg" style="line-height:1.5"></p>
-<p style="font-size:13px;color:#555">Prompt failed? Pay manually: Paybill <b>714888</b>, Account <b>153831</b></p>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-["cart-total","total","grand-total","cartTotal","total-amount"].forEach(id=>{
- const el=document.getElementById(id);
- if(el&&!$("stk-amount").value){const n=el.textContent.replace(/[^0-9.]/g,"");if(n)$("stk-amount").value=n;}
-});
-$("stk-pay").onclick=async()=>{
- const amount=Number(document.getElementById("cartTotal").textContent.replace(/[^0-9.]/g,"")); $("stk-amount").value=amount;
- let phone=$("stk-phone").value.trim().replace(/\s/g,"");
- if(phone.startsWith("0"))phone="254"+phone.slice(1);
- if(phone.startsWith("+"))phone=phone.slice(1);
- if(!amount||amount<1)return alert("Enter amount");
- if(!/^254[17]\d{8}$/.test(phone))return alert("Enter valid Safaricom number 07... or 01...");
- $("stk-pay").disabled=true;$("stk-msg").textContent="Sending prompt, check your phone...";
- try{
-  const r=await fetch("/.netlify/functions/stk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount,phone})});
-  const d=await r.json();
-  $("stk-msg").textContent=r.ok?"Prompt sent. Enter M-Pesa PIN on your phone.":"Failed: "+(d.message||"try manual paybill");
- }catch(e){$("stk-msg").textContent="Network error. Use manual Paybill 714888 Account 153831";}
- $("stk-pay").disabled=false;
-};
-</script>
-<!-- LOOP BIZ STK END -->
-
+    <div class="cart-total-row"><strong>Total</strong><strong id="cartTotal">KSh 0</strong></div>
+    <button class="checkout-button" id="checkoutButton">Order via WhatsApp</button>
+    <p class="cart-note">Checkout is sent to the store through WhatsApp.</p>
+    <style>#deliveryBox{margin-top:18px}#deliveryBox input,#deliveryBox select,#deliveryBox textarea{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}#deliveryBox textarea{resize:none;height:48px}#deliveryBox .tot{font-weight:700;margin:6px 0}</style>
+    <div id="deliveryBox"><h3>Delivery Information</h3><input id="custName" placeholder="Full name*"><input id="custPhone" placeholder="Delivery Phone e.g. 0768936278 *" inputmode="tel"><select id="custCounty"><option value="">Select County *</option></select><textarea id="custTown" placeholder="Town / Estate *"></textarea><textarea id="custAddress" placeholder="Exact Address / Landmark *"></textarea><textarea id="custNotes" placeholder="Delivery notes (optional)"></textarea><div class="tot">Subtotal: <span id="dSubtotal">KSh 0</span></div><div class="tot">Delivery: <span id="dFee">Select county</span></div><div class="tot">Total to Pay: <span id="dGrand">KSh 0</span></div></div>
+    <script>
+    (function(){var counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];var sel=document.getElementById('custCounty');counties.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});function num(t){var m=String(t||'').replace(/,/g,'').match(/\d+(\.\d+)?/g);return m?parseFloat(m[m.length-1]):0;}function cartSubtotal(){var ids=['cartTotal','cart-total','cart_total','totalAmount','total-amount'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&num(e.textContent)>0)return num(e.textContent);}return 0;}function findInput(ids,ph){for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)return e;}return null;}var lastPhone='';function update(){var sub=cartSubtotal(),c=sel.value;var fee=!c?null:(c==='Kisumu'?0:700);var grand=sub+(fee||0);document.getElementById('dSubtotal').textContent='KSh '+sub;document.getElementById('dFee').textContent=fee===null?'Select county':(fee===0?'FREE (Kisumu)':'KSh '+fee);document.getElementById('dGrand').textContent='KSh '+grand;var amt=findInput(['stk-amount','stkAmount','mpesaAmount','mpesa-amount','amount'],'amount');if(amt&&document.activeElement!==amt)amt.value=grand;var ph=document.getElementById('custPhone').value.trim();var sp=findInput(['stk-phone','stkPhone','mpesaPhone','mpesa-phone'],'07');if(sp&&ph&&ph!==lastPhone){sp.value=ph;lastPhone=ph;}}['custCounty','custPhone'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('change',update);e.addEventListener('input',update);});update();setInterval(update,300);})();
+    </script>
+    <div style="max-width:480px;margin:30px auto;padding:20px;border:2px solid #00a651;border-radius:14px;font-family:Arial;background:#fff">
+    <h2 style="margin:0 0 8px">Pay with M-Pesa</h2><p>You will get PIN prompt on your phone. Name: <b>Domnic Onyango Odongo / Loop Biz</b></p>
+    <label>Amount (KSh)</label><input id="stk-amount" type="number" min="1" placeholder="e.g. 1500" style="width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
+    <label>M-Pesa phone</label><input id="stk-phone" type="tel" placeholder="07XXXXXXXX" style="width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
+    <button id="stk-pay" style="width:100%;padding:14px;background:#00a651;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold">Pay Now - Send Prompt</button><p id="stk-msg" style="line-height:1.5"></p><p style="font-size:13px;color:#555">Prompt failed? Pay manually: Paybill <b>714888</b>, Account <b>153831</b></p></div>
+    <script>
+    const $=id=>document.getElementById(id);
+    $("stk-pay").onclick=async()=>{const amount=Number(document.getElementById("cartTotal").textContent.replace(/[^0-9.]/g,""));$("stk-amount").value=amount;let phone=$("stk-phone").value.trim().replace(/\s/g,"");if(phone.startsWith("0"))phone="254"+phone.slice(1);if(phone.startsWith("+"))phone=phone.slice(1);if(!amount||amount<1)return alert("Enter amount");if(!/^254[17]\d{8}$/.test(phone))return alert("Enter valid Safaricom number 07... or 01...");$("stk-pay").disabled=true;$("stk-msg").textContent="Sending prompt, check your phone...";try{const r=await fetch("/.netlify/functions/stk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount,phone})});const d=await r.json();$("stk-msg").textContent=r.ok?"Prompt sent. Enter M-Pesa PIN on your phone.":"Failed: "+(d.message||"try manual paybill");}catch(e){$("stk-msg").textContent="Network error. Use manual Paybill 714888 Account 153831";}$("stk-pay").disabled=false;};
+    </script>
 </aside>
-
-<!-- ========== WHATSAPP BUTTON ========== -->
-
-<a class="whatsapp-float"
-href="https://wa.me/254768936278"target="_blank">
-
-    <i class="fa-brands fa-whatsapp"></i>
-
-</a>
-
-
-<!-- ========== JAVASCRIPT ========== -->
-
+<a class="whatsapp-float" href="https://wa.me/254768936278" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
 <script src="js/script.js"></script>
 <script src="products.js"></script>
 </body>

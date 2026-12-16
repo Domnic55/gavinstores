@@ -144,27 +144,30 @@
 </section>
 
 
-<!-- ========== PRODUCTS SECTION ========== -->
-
-<section class="products-section" id="products">
-
-    <div class="section-heading">
-
-        <h2>Our Products</h2>
-
-        <p>Featured items handpicked for you</p>
-
-    </div>
-
-    <div class="product-grid" id="productGrid">
-    </div>
-
-    <p class="empty-message" id="emptyMessage" hidden>
-        No products match your search.
-    </p>
-
+<section id="products">
+  <h2 style="text-align:center">Our Products</h2>
+  <div class="gs-filter">
+    <button class="active" onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('Clothes')">Clothes</button>
+    <button onclick="filterCategory('Shoes')">Shoes</button>
+    <button onclick="filterCategory('Bags')">Bags</button>
+    <button onclick="filterCategory('Watches')">Watches</button>
+  </div>
+  <div id="productGrid" class="gs-grid"></div>
 </section>
 
+<!-- VARIETY POPUP -->
+<div id="productModal" class="gs-modal" onclick="if(event.target===this) closeModal()">
+  <div class="gs-modal-box">
+    <span class="gs-close" onclick="closeModal()">×</span>
+    <img id="modalImg" src="">
+    <h3 id="modalName"></h3>
+    <p id="modalPrice"></p>
+    <h4>Choose Variety:</h4>
+    <div id="variantList"></div>
+    <button class="gs-add" onclick="addSelectedToCart()">Add to Cart</button>
+  </div>
+</div>
 
 <!-- ========== WHY CHOOSE US ========== -->
 
